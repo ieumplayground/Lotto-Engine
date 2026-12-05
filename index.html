@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131d">
+  <title>Lotto Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <span class="brand-mark">L</span>
+        <span>LOTTO <b>ENGINE</b></span>
+      </a>
+      <span class="demo-label"><i></i> SIMULATION MODE</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">A LITTLE NUMBER EXPERIMENT</div>
+        <h1>오늘의 행운을<br><span>직접 만들어 봐.</span></h1>
+        <p>
+          1부터 45까지, 마음에 드는 숫자 6개를 골라봐.<br>
+          가상 추첨으로 결과를 확인할 수 있어.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <div class="step-label">STEP 01</div>
+            <h2>번호 선택</h2>
+          </div>
+          <div class="selection-count">
+            <strong id="selectedCount">0</strong> / 6 선택
+          </div>
+        </div>
+
+        <div class="number-grid" id="numberGrid"></div>
+
+        <div class="selection-footer">
+          <span id="selectionHint" class="hint">번호 6개를 선택해 줘.</span>
+          <div class="inline-actions">
+            <button class="button button-quiet" id="clearButton">초기화</button>
+            <button class="button button-outline" id="autoButton">✦ 자동 선택</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <div class="step-label">STEP 02</div>
+            <h2>가상 추첨</h2>
+          </div>
+          <span class="round-tag">45 NUMBERS · PICK 6</span>
+        </div>
+
+        <div class="draw-stage">
+          <div class="draw-placeholder" id="drawPlaceholder">
+            <div class="draw-icon">✳</div>
+            <strong>준비되면 추첨을 시작해 봐.</strong>
+            <span>선택한 번호와 추첨 결과를 비교해 줄게.</span>
+          </div>
+          <div class="result-balls" id="resultBalls"></div>
+        </div>
+
+        <button class="button button-primary draw-button" id="drawButton" disabled>
+          <span>번호 추첨하기</span><span>↗</span>
+        </button>
+
+        <p class="draw-note">
+          ※ 실제 로또와 무관한 가상 체험이야.
+        </p>
+      </section>
+
+      <section class="panel result-panel" id="resultPanel" hidden>
+        <div class="section-heading">
+          <div>
+            <div class="step-label">STEP 03</div>
+            <h2>추첨 결과</h2>
+          </div>
+          <span class="result-status">RESULT</span>
+        </div>
+
+        <div class="match-summary">
+          <div class="match-number">
+            <strong id="matchCount">0</strong>
+            <span>개 일치</span>
+          </div>
+          <p id="resultMessage"></p>
+        </div>
+
+        <div class="compare-block">
+          <div class="compare-row">
+            <span>내가 선택한 번호</span>
+            <div class="mini-balls" id="myNumbers"></div>
+          </div>
+          <div class="compare-row">
+            <span>추첨된 번호</span>
+            <div class="mini-balls" id="drawnNumbers"></div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="button button-outline" id="againButton">다시 추첨하기</button>
+          <button class="button button-quiet" id="newPickButton">번호 새로 고르기</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>IEUM Playground</span>
+      <span>Made for curiosity, not prediction.</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
